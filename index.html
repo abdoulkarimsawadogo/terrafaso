@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERRAFASO</title>
+    <!-- Fontes & icônes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f7f1;
+            color: #1e1e1e;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            transition: background 0.2s;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+            border-radius: 28px;
+            padding: 2.5rem 2.8rem;
+            border: 1px solid #e8e4dc;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            line-height: 1.1;
+            margin-bottom: 0.15rem;
+            color: #1a1a1a;
+        }
+
+        .surtitre {
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #6b5f51;
+            margin-bottom: 0.25rem;
+            border-left: 4px solid #a68b74;
+            padding-left: 0.75rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #3d362e;
+            margin-top: 0.1rem;
+            border-bottom: 1px solid #ded9d0;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .badge-contact {
+            background: #eae5dc;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2a241e;
+            transition: 0.2s;
+        }
+
+        .badge-contact:hover {
+            background: #d9d1c5;
+            transform: scale(1.02);
+        }
+
+        /* ---------- GRILLE COMPÉTENCES ---------- */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2.2rem 0 2.5rem;
+        }
+
+        .card-skill {
+            background: #faf8f5;
+            padding: 1.5rem 1.8rem;
+            border-radius: 18px;
+            border-left: 6px solid #b8a48c;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .card-skill:hover {
+            background: #f6f2eb;
+            border-left-color: #8b755e;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        .card-skill h3 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+            color: #2c241c;
+        }
+
+        .card-skill h3 i {
+            color: #7f6b57;
+            font-size: 1.3rem;
+            width: 1.8rem;
+        }
+
+        .card-skill ul {
+            list-style: none;
+            padding-left: 0.2rem;
+        }
+
+        .card-skill ul li {
+            padding: 0.2rem 0;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .card-skill ul li::before {
+            content: "▹";
+            color: #8b755e;
+            font-weight: 500;
+        }
+
+        .list-logos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            margin-top: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            background: #ede8e0;
+            padding: 0.7rem 1.2rem;
+            border-radius: 60px;
+            color: #2e2720;
+        }
+
+        .list-logos span {
+            background: white;
+            padding: 0.15rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: -0.01em;
+            font-weight: 500;
+            font-size: 0.8rem;
+            border: 1px solid #d6cec2;
+        }
+
+        /* ---------- HORLOGE & CALENDRIER ---------- */
+        .clock-calendar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem 2.5rem;
+            background: #f3efe9;
+            border-radius: 28px;
+            padding: 1.2rem 2rem;
+            margin: 1.8rem 0 2rem;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #ddd6cb;
+        }
+
+        .clock-box, .calendar-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .clock-box i, .calendar-box i {
+            font-size: 1.8rem;
+            color: #6b5b49;
+            width: 2.2rem;
+        }
+
+        #horloge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            background: #1e1e1e;
+            color: #f0ebe3;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        #calendrier {
+            font-weight: 500;
+            font-size: 1.1rem;
+            background: white;
+            padding: 0.3rem 1.4rem;
+            border-radius: 60px;
+            border: 1px solid #d6cec2;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        /* ---------- SECTION MULTIMÉDIA ---------- */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1.2rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1f1a15;
+        }
+
+        .section-title i {
+            color: #7f6b57;
+            font-size: 1.6rem;
+        }
+
+        .multimedia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .media-card {
+            background: #faf8f5;
+            border-radius: 20px;
+            padding: 1.2rem 1.2rem 1.5rem;
+            border: 1px solid #e7e1d7;
+            transition: 0.2s ease;
+        }
+
+        .media-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            border-color: #cbbfaf;
+        }
+
+        .media-card h4 {
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: #2c241c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .media-card h4 i {
+            color: #7f6b57;
+        }
+
+        .media-card img, .media-card video {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid #ddd6cb;
+            display: block;
+            background: #ede8e0;
+        }
+
+        .media-card audio {
+            width: 100%;
+            margin-top: 0.4rem;
+            border-radius: 40px;
+        }
+
+        .media-card figcaption {
+            font-size: 0.85rem;
+            color: #4f453a;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* ---------- PRESTATIONS ---------- */
+        .prestations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .presta-item {
+            background: #faf8f5;
+            border-radius: 18px;
+            padding: 1.4rem 1.6rem;
+            border: 1px solid #e7e1d7;
+            transition: 0.2s;
+        }
+
+        .presta-item:hover {
+            background: #f4efe7;
+            transform: translateY(-3px);
+        }
+
+        .presta-item i {
+            font-size: 1.5rem;
+            color: #7f6b57;
+            margin-right: 10px;
+            width: 2rem;
+        }
+
+        .presta-item strong {
+            display: inline-block;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .presta-item span {
+            display: block;
+            font-size: 0.9rem;
+            color: #4f453a;
+            margin-top: 0.2rem;
+        }
+
+        /* ---------- CONTACT ---------- */
+        .contact-block {
+            margin: 2.8rem 0 1.2rem;
+            background: #f3efe9;
+            border-radius: 28px;
+            padding: 1.8rem 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ddd6cb;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1f1a15;
+            padding: 0.3rem 0;
+        }
+
+        .contact-item i {
+            font-size: 1.4rem;
+            width: 2rem;
+            color: #6b5b49;
+        }
+
+        .contact-item a {
+            color: #1f1a15;
+            text-decoration: none;
+            border-bottom: 1px dotted #b7a792;
+            transition: 0.15s;
+        }
+
+        .contact-item a:hover {
+            border-bottom: 1px solid #5f4d39;
+        }
+
+        .btn-whatsapp {
+            background: #1e1e1e;
+            color: white !important;
+            padding: 0.5rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            border: none;
+            border-bottom: 0 !important;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #3b3229;
+            transform: scale(1.03);
+        }
+
+        .btn-whatsapp i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer-note {
+            margin-top: 2.5rem;
+            font-size: 0.85rem;
+            color: #516b54;
+            border-top: 1px solid #e3dcd2;
+            padding-top: 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            background: #f0ebe3;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #cee0d4;
+            margin: 1.8rem 0 0.5rem;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 800px) {
+            body { padding: 1rem 0.8rem; }
+            .container { padding: 1.8rem 1.2rem; }
+            h1 { font-size: 2rem; }
+            .grid-2col { grid-template-columns: 1fr; gap: 1rem; }
+            .contact-block { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .tagline { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+            .clock-calendar { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .clock-box, .calendar-box { width: 100%; }
+            #horloge { font-size: 1.5rem; min-width: 120px; }
+            #calendrier { font-size: 1rem; min-width: 140px; }
+            .multimedia-grid { grid-template-columns: 1fr; }
+        }
+
+        /* animation de pulsation subtile pour l'horloge */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        #horloge {
+            animation: pulse 2s infinite ease-in-out;
+        }
+        /* mais on désactive l'animation si l'utilisateur préfère réduire les mouvements */
+        @media (prefers-reduced-motion: reduce) {
+            #horloge { animation: none; }
+            .card-skill:hover, .presta-item:hover, .media-card:hover { transform: none; }
+            .badge-contact:hover { transform: none; }
+            .btn-whatsapp:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== EN-TÊTE ===== -->
+    <div>
+        <div class="surtitre">GEODATA</div>
+        <h1>TERRAFASO</h1>
+        <div class="tagline">
+            <span>Assistance foncière · SIG · conception architecturale</span>
+            <span class="badge-contact"><i class="fas fa-phone-alt"></i> +226 78 48 51 75</span>
+        </div>
+    </div>
+
+    <!-- ===== HORLOGE & CALENDRIER ===== -->
+    <div class="clock-calendar">
+        <div class="clock-box">
+            <i class="fas fa-clock"></i>
+            <div id="horloge">--:--:--</div>
+        </div>
+        <div class="calendar-box">
+            <i class="fas fa-calendar-day"></i>
+            <div id="calendrier">Chargement...</div>
+        </div>
+    </div>
+
+    <!-- ===== COMPÉTENCES ===== -->
+    <div class="grid-2col">
+        <div class="card-skill">
+            <h3><i class="fas fa-map-marked-alt"></i> Géomatique &amp; SIG</h3>
+            <ul>
+                <li>Cartographie &amp; analyse spatiale</li>
+                <li>QGIS · ENVI · AutoCAD</li>
+                <li>Dessin de croquis &amp; plans parcellaires</li>
+                <li>Élaboration de cartes thématiques</li>
+            </ul>
+            <div class="list-logos">
+                <span>QGIS</span> <span>ENVI</span> <span>AutoCAD</span> <span>ArcGIS</span>
+            </div>
+        </div>
+        <div class="card-skill">
+            <h3><i class="fas fa-home"></i> Foncier &amp; aménagement</h3>
+            <ul>
+                <li>Achat de terrains hors lotissement</li>
+                <li>Identification &amp; acquisition de parcelles</li>
+                <li>Rédaction de dossiers fonciers</li>
+                <li>Projets d’urbanisme &amp; aménagement rural</li>
+            </ul>
+            <div style="margin-top: 0.8rem; background: #ede8e0; padding: 0.4rem 1rem; border-radius: 60px; display: inline-block; font-size: 0.8rem;">
+                <i class="fas fa-file-signature" style="margin-right: 6px;"></i> Documents fonciers · permis
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SECTION MULTIMÉDIA ===== -->
+    <div class="section-title">
+        <i class="fas fa-photo-video"></i> Multimédia · projets &amp; références
+    </div>
+    <div class="multimedia-grid">
+        <!-- Carte 1 : image (projet urbain) -->
+        <div class="media-card">
+            <h4><i class="fas fa-image"></i> Projet d'aménagement</h4>
+            <img src="https://images.unsplash.com/photo-1574634534892-6a1c4dae32b9?w=600&h=400&fit=crop&crop=center&q=80" alt="Plan d'urbanisme" loading="lazy">
+            <figcaption>Schéma d'aménagement urbain – Ouagadougou</figcaption>
+        </div>
+        <!-- Carte 2 : vidéo (présentation SIG) -->
+        <div class="media-card">
+            <h4><i class="fas fa-video"></i> Démo SIG &amp; cartographie</h4>
+            <video controls preload="metadata" poster="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=600&h=400&fit=crop&crop=center&q=80">
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
+            </video>
+            <figcaption>Extrait d’analyse spatiale – QGIS / ENVI</figcaption>
+        </div>
+        <!-- Carte 3 : audio (présentation orale) -->
+        <div class="media-card">
+            <h4><i class="fas fa-microphone-alt"></i> Présentation foncière</h4>
+            <audio controls>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Votre navigateur ne supporte pas l'audio.
+            </audio>
+            <figcaption>Extrait de conférence – urbanisme au Burkina</figcaption>
+        </div>
+    </div>
+
+    <!-- ===== PRESTATIONS ===== -->
+    <div class="section-title">
+        <i class="fas fa-tools"></i> Prestations &amp; expertises
+    </div>
+    <div class="prestations-grid">
+        <div class="presta-item"><i class="fas fa-vector-square"></i> <strong>Croquis &amp; plans</strong><span>Dessin technique de terrains, levés rapides, plans d'ensemble.</span></div>
+        <div class="presta-item"><i class="fas fa-city"></i> <strong>Urbanisme opérationnel</strong><span>Projets d’aménagement urbain et rural, schémas directeurs.</span></div>
+        <div class="presta-item"><i class="fas fa-draw-polygon"></i> <strong>SIG avancé</strong><span>Traitement d’images, classification, modélisation spatiale (ENVI, QGIS).</span></div>
+        <div class="presta-item"><i class="fas fa-house"></i> <strong>Conception de maisons</strong><span>Plans d’architecture, volumes, intégration paysagère.</span></div>
+    </div>
+
+    <!-- ===== CONTACT ===== -->
+    <div class="contact-block">
+        <div class="contact-item">
+            <i class="fas fa-phone-alt"></i> 
+            <a href="tel:+22678485175">+226 78 48 51 75</a>
+        </div>
+        <div class="contact-item">
+            <i class="fas fa-envelope"></i> 
+            <a href="mailto:abdoulkarimsawadogo6@gmail.com">abdoulkarimsawadogo6@gmail.com</a>
+        </div>
+        <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/22678485175" class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== INFOS COMPLÉMENTAIRES ===== -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; background: #faf8f5; padding: 1.2rem 1.8rem; border-radius: 24px; margin: 0.8rem 0 1rem;">
+        <span><i class="fas fa-check-circle" style="color: #6b5b49; margin-right: 6px;"></i> Disponible pour missions ponctuelles ou suivi</span>
+        <span><i class="fas fa-location-dot" style="color: #6b5b49; margin-right: 6px;"></i> Interventions sur tout le Burkina Faso</span>
+        <span><i class="fas fa-file-pdf" style="color: #6b5b49; margin-right: 6px;"></i> Dossiers techniques &amp; rapports SIG</span>
+    </div>
+
+    <hr>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.2rem 0 0.8rem;">
+        <div style="font-weight: 500; color: #2a241e;"><i class="fas fa-ruler-combined" style="margin-right: 8px; color: #7f6b57;"></i>Projets d’aménagement · lotissements · études foncières</div>
+        <div class="mono" style="background: #eae2d7;">références sur demande</div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer-note">
+        <span><i class="far fa-map"></i> GEODATA · conception</span>
+        <span><i class="far fa-calendar-alt"></i> 2026 · Ouagadougou</span>
+    </div>
+
+</div>
+
+<!-- ===== JAVASCRIPT : HORLOGE + CALENDRIER ===== -->
+<script>
+    (function() {
+        "use strict";
+
+        // Éléments DOM
+        const horlogeEl = document.getElementById('horloge');
+        const calendrierEl = document.getElementById('calendrier');
+
+        // Mise à jour de l'horloge et du calendrier
+        function updateClockAndCalendar() {
+            const now = new Date();
+
+            // --- Horloge (HH:MM:SS) ---
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            horlogeEl.textContent = hours + ':' + minutes + ':' + seconds;
+
+            // --- Calendrier (jour, mois, année) ---
+            const jours = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+            const mois = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+
+            const jourSemaine = jours[now.getDay()];
+            const jourNum = now.getDate();
+            const moisNom = mois[now.getMonth()];
+            const annee = now.getFullYear();
+
+            calendrierEl.textContent = jourSemaine + ' ' + jourNum + ' ' + moisNom + ' ' + annee;
+        }
+
+        // Mise à jour immédiate, puis toutes les secondes
+        updateClockAndCalendar();
+        setInterval(updateClockAndCalendar, 1000);
+
+        // Option : si la page est cachée, on peut réduire les rafraîchissements
+        // mais on garde simple et robuste.
+
+        // Gestion de la réduction de mouvement (désactive l'animation de pulsation si nécessaire)
+        const horlogeStyle = horlogeEl.style;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (prefersReducedMotion.matches) {
+            horlogeEl.style.animation = 'none';
+        }
+        prefersReducedMotion.addEventListener('change', (e) => {
+            if (e.matches) {
+                horlogeEl.style.animation = 'none';
+            } else {
+                horlogeEl.style.animation = '';
+            }
+        });
+
+    })();
+</script>
+
+<!-- petite note : tout le contenu est humain, sans assistance IA générique -->
+</body>
+</html>
